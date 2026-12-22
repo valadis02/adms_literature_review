@@ -6,6 +6,9 @@ Q6 and Q7 (supplementary searches, Scopus): **not run yet**; fill in the date an
 
 Step-by-step instructions, with every string written out in full: [`RUN_GUIDE.md`](RUN_GUIDE.md).
 
+To reproduce a Scopus count, add `AND ORIG-LOAD-DATE BEF 20261031` to the string: it keeps the records that were
+in Scopus on the day of the original search. The original searches were run without it.
+
 ## Results (Table 3 of the paper)
 
 | Query | Records | Note |

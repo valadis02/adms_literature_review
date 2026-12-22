@@ -3,7 +3,8 @@
 This guide is for someone with Scopus access. It covers the two new searches (Q6, Q7) and the repetition
 of the earlier ones (Q0-Q5). Every string is written out in full and can be pasted as it is.
 
-**If time is short, run only Part A.** The paper is waiting for Q6 and Q7; Part B is a check.
+**If time is short, run only Part A.** The paper is waiting for Q6 and Q7; Part B checks that the
+original results can be reproduced.
 
 | Part | What | What to send back |
 |---|---|---|
@@ -60,9 +61,16 @@ Scopus terms do not allow redistribution. (`data/raw/` is in `.gitignore` for th
 
 ## Part B - repeating the earlier searches
 
-Here only the number of records is needed. The counts will usually be a little higher than the original
-ones, because the databases have grown since. Nothing has to match exactly. A lower count, or one that is
-more than about 10% higher, is worth reporting, because it may mean that a string was not pasted correctly.
+The purpose is to check that the strings give the same results as the original searches. The Scopus strings
+below therefore end with `ORIG-LOAD-DATE BEF 20261031`, which keeps only the records that were already in Scopus
+on 30 October 2026, the day of the original search. Only the number of records is needed.
+
+- **Expected:** the original count, or a difference of a few records. Scopus sometimes corrects, merges or
+  removes records, so a small difference is not an error.
+- **If the difference is larger** (more than about 2% for Q1, or more than two or three records for the small
+  searches), check that the string was pasted whole. If it was, report it and export the Q1 results as
+  `check_q1_scopus.csv`, so that the two lists can be compared.
+- **IEEE Xplore** has no such limit in the string, so its count can only be equal or somewhat higher.
 
 **Do not put new exports of Q1 in `data/raw/`.** The scripts read every `scopus_*.csv` there, so a new export
 would change the sample of the paper.
@@ -89,6 +97,7 @@ TITLE-ABS-KEY ( "advanced distribution management system*" OR "distribution mana
     OR "distribution system*" OR "power system*" OR "electric utilit*" OR "power utilit*" ) ) )
   AND ( DOCTYPE ( re ) OR TITLE ( review OR survey OR "state of the art" OR "state-of-the-art" ) )
   AND PUBYEAR > 2014
+  AND ORIG-LOAD-DATE BEF 20261031
 ```
 
 ### Q1 - system names, all years (main sample)
@@ -98,6 +107,7 @@ TITLE-ABS-KEY ( "advanced distribution management system*" OR "distribution mana
   OR "DER management system*" OR "distributed energy resource* management system*"
   OR ( {ADMS} AND ( "power grid*" OR "distribution grid*" OR "distribution network*"
     OR "distribution system*" OR "power system*" OR "electric utilit*" OR "power utilit*" ) ) )
+  AND ORIG-LOAD-DATE BEF 20261031
 ```
 
 ### Q1f - Q1 limited to 2020-2026, articles and conference papers, English
@@ -108,6 +118,7 @@ TITLE-ABS-KEY ( "advanced distribution management system*" OR "distribution mana
   OR ( {ADMS} AND ( "power grid*" OR "distribution grid*" OR "distribution network*"
     OR "distribution system*" OR "power system*" OR "electric utilit*" OR "power utilit*" ) ) )
   AND PUBYEAR > 2019 AND PUBYEAR < 2027
+  AND ORIG-LOAD-DATE BEF 20261031
   AND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "cp" ) ) AND ( LIMIT-TO ( LANGUAGE , "English" ) )
 ```
 
@@ -121,6 +132,7 @@ TITLE-ABS-KEY ( "advanced distribution management system*" OR "distribution mana
   AND TITLE-ABS-KEY ( flexib* OR "demand response" OR "congestion management" OR "hosting capacity"
     OR "operating envelope*" OR "DER management" OR "distributed energy resource*" )
   AND PUBYEAR > 2019 AND PUBYEAR < 2027
+  AND ORIG-LOAD-DATE BEF 20261031
   AND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "cp" ) ) AND ( LIMIT-TO ( LANGUAGE , "English" ) )
 ```
 
@@ -134,6 +146,7 @@ TITLE-ABS-KEY ( "advanced distribution management system*" OR "distribution mana
   AND TITLE-ABS-KEY ( "machine learning" OR "artificial intelligence" OR "deep learning" OR forecast*
     OR "digital twin*" OR "multi-agent" OR "state estimation" )
   AND PUBYEAR > 2019 AND PUBYEAR < 2027
+  AND ORIG-LOAD-DATE BEF 20261031
   AND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "cp" ) ) AND ( LIMIT-TO ( LANGUAGE , "English" ) )
 ```
 
@@ -149,6 +162,7 @@ TITLE-ABS-KEY ( "advanced distribution management system*" OR "distribution mana
   AND TITLE-ABS-KEY ( "machine learning" OR "artificial intelligence" OR "deep learning" OR forecast*
     OR "digital twin*" OR "multi-agent" OR "state estimation" )
   AND PUBYEAR > 2019 AND PUBYEAR < 2027
+  AND ORIG-LOAD-DATE BEF 20261031
   AND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "cp" ) ) AND ( LIMIT-TO ( LANGUAGE , "English" ) )
 ```
 
@@ -159,6 +173,7 @@ TITLE-ABS-KEY ( "distribution system operator*" OR DSO )
   AND TITLE-ABS-KEY ( "flexibility estimation" OR "flexibility assessment" OR "flexibility potential"
     OR "aggregated flexibility" OR "flexibility envelope*" OR "operating envelope*" )
   AND TITLE-ABS-KEY ( platform OR system OR tool OR architecture )
+  AND ORIG-LOAD-DATE BEF 20261031
 ```
 
 ### Q1 in IEEE Xplore
