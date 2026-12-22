@@ -1,5 +1,6 @@
 data/raw/*
 !data/raw/.gitkeep
+data/decisions/
 data/interim/*
 !data/interim/.gitkeep
 __pycache__/

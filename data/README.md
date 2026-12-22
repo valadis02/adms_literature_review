@@ -10,13 +10,11 @@ Put the exports here with these names; the scripts pick them up by prefix:
 - `q6_*.csv`, `q7_*.csv` — Scopus exports of the supplementary searches Q6 and Q7 (also kept out of the sample)
 
 Scopus and IEEE Xplore terms of use do not allow redistribution of full exports (abstracts in particular).
-Keep `data/raw/` out of the public repository (it is in `.gitignore`). What is published instead is
-`data/decisions/`, which identifies every record by id, DOI and title, so that anyone with database access
-can rebuild the sample.
+Keep `data/raw/` out of the public repository (it is in `.gitignore`).
 
-`data/decisions/records_public.csv` is written by step 1 without abstracts and keywords.
+## data/decisions/ — created when the pipeline is run, not included
 
-## data/decisions/ — published
+The scripts read and write these files here. The folder is in `.gitignore`.
 
 | File | Columns | Source |
 |---|---|---|

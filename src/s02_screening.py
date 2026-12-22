@@ -6,10 +6,10 @@ Usage
                                          (decision, code, families, note). The criteria are in a second sheet.
                                          Once completed, it is saved as data/interim/screening.xlsx.
   python src/s02_screening.py finalize   checks the completed sheet and writes data/decisions/screening_final.csv
-                                         (id, decision, code, families, note), the published decision file
+                                         (id, decision, code, families, note)
 
 The completed sheet stays in data/interim/ because it contains the abstracts, which the database terms of use do
-not allow to redistribute. The published decisions identify each record by id; titles and DOIs are in
+not allow to redistribute. screening_final.csv identifies each record by id; titles and DOIs are in
 data/decisions/records_public.csv.
 """
 import argparse

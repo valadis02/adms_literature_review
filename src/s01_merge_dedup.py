@@ -2,7 +2,7 @@
 
 Input : data/raw/scopus_*.csv and data/raw/ieee_*.csv (exports as downloaded)
 Output: data/interim/records.csv      one row per unique record, with a stable id (R0001 / I0001)
-        data/decisions/records_public.csv    the same records without abstracts and keywords (published)
+        data/decisions/records_public.csv    the same records without abstracts and keywords
         outputs/prisma_identification.json   numbers for the identification stage of the PRISMA diagram
 
 Usage : python src/s01_merge_dedup.py

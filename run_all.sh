@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Steps that run without intermediate input, in order. Run from the repository root.
 # Step 2 finalize runs only where the completed screening sheet is present (data/interim/screening.xlsx);
-# otherwise the published data/decisions/screening_final.csv is used.
+# otherwise an existing data/decisions/screening_final.csv is used.
 set -euo pipefail
 python src/s01_merge_dedup.py
 if ls data/interim/screening.xlsx data/interim/screening.csv >/dev/null 2>&1; then

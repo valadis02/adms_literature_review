@@ -11,7 +11,7 @@ INTERIM = DATA / "interim"
 OUT = ROOT / "outputs"
 FIG = OUT / "figures"
 TAB = OUT / "tables"
-for p in (INTERIM, FIG, TAB):
+for p in (DECISIONS, INTERIM, FIG, TAB):
     p.mkdir(parents=True, exist_ok=True)
 
 # Capability families (codebook, Fig. 1 of the paper)

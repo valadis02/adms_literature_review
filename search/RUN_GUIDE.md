@@ -1,15 +1,13 @@
 # How to run the searches
 
-This guide is for someone with Scopus access. It covers the two new searches (Q6, Q7) and the repetition
-of the earlier ones (Q0-Q5). Every string is written out in full and can be pasted as it is.
-
-**If time is short, run only Part A.** The paper is waiting for Q6 and Q7; Part B checks that the
-original results can be reproduced.
+This guide is for someone with access to Scopus and IEEE Xplore. First the original searches (Q0-Q5) are
+repeated, to check that they can be reproduced. Then the two new searches (Q6, Q7) are run. Every string is
+written out in full and can be pasted as it is.
 
 | Part | What | What to send back |
 |---|---|---|
-| A | Q6, Q7 in Scopus | 2 CSV files, 2 record counts, the date |
-| B | Q0-Q5 in Scopus, Q1 in IEEE Xplore | 8 record counts and the date (no files) |
+| A | Q0-Q5 in Scopus, Q1 in IEEE Xplore | 8 record counts, the date, and 2 CSV files (Q1 from each database) |
+| B | Q6, Q7 in Scopus | 2 record counts, the date, and 2 CSV files |
 
 ## Before you start
 
@@ -19,61 +17,25 @@ original results can be reproduced.
    them Scopus also returns dermatology papers.
 4. Do not apply any filter from the results page. All limits are already in the strings.
 
-## Part A - the new searches
-
-For each of Q6 and Q7:
-
-1. Paste the string and run it.
-2. Write down the number of **documents** and the date. If the results page also shows a separate count for
-   preprints, write it down too, but do not export the preprints.
-3. Look at the first 20 results sorted by relevance. If more than half have nothing to do with electricity
-   grids, still export, and say so when you send the files. **Do not edit the string**: any change has to be
-   recorded in `queries.md` with both versions.
-4. Select **all** results (not only the first page) and choose **Export > CSV**.
-5. In the export window tick all fields of **Citation information**, **Bibliographical information** and
-   **Abstract & keywords**. The abstract, the DOI, the document type and "Cited by" are needed.
-6. Name the files exactly `q6_scopus.csv` and `q7_scopus.csv`.
-7. Open each file and check that the number of rows equals the number of documents you wrote down.
-
-### Q6 - language models and agents in distribution operation
-
-```
-TITLE-ABS-KEY ( "large language model*" OR {LLM} OR {LLMs} OR "language model*" OR "agentic" OR "AI agent*"
-    OR "generative AI" OR "generative artificial intelligence" )
-  AND TITLE-ABS-KEY ( "distribution network*" OR "distribution grid*" OR "power distribution"
-    OR "distribution system operator*" OR "distribution management system*" OR {ADMS} OR {DERMS}
-    OR ( "distribution system*" AND ( power OR electric* OR grid* ) ) )
-  AND TITLE-ABS-KEY ( operator* OR operation* OR "control room*" OR "control cent*" OR dispatch* OR control )
-```
-
-### Q7 - foundation and transferable models for state estimation
-
-```
-TITLE-ABS-KEY ( "state estimation" OR "state estimator*" )
-  AND TITLE-ABS-KEY ( "foundation model*" OR "pre-trained" OR "pretrained" OR "pre-training" OR "pretraining"
-    OR "transfer learning" OR "zero-shot" OR "few-shot" OR "self-supervised" )
-  AND TITLE-ABS-KEY ( "distribution network*" OR "distribution grid*" OR "distribution system*"
-    OR "power system*" OR "power grid*" OR "smart grid*" )
-```
-
-Send the two CSV files privately. **Do not commit them to the repository**: they contain abstracts, and the
-Scopus terms do not allow redistribution. (`data/raw/` is in `.gitignore` for this reason.)
-
-## Part B - repeating the earlier searches
+## Part A - repeating the earlier searches
 
 The purpose is to check that the strings give the same results as the original searches. The Scopus strings
 below therefore end with `ORIG-LOAD-DATE BEF 20261031`, which keeps only the records that were already in Scopus
-on 30 October 2026, the day of the original search. Only the number of records is needed.
+on 30 October 2026, the day of the original search. For Q0, Q1f and Q2-Q5 only the number of records is needed. **For Q1 the results are also exported**, because the whole
+selection of the paper starts from them (1,459 + 1,048 = 2,507 records):
+
+1. **Scopus:** select all results, **Export > CSV**, and tick all fields of **Citation information**,
+   **Bibliographical information** and **Abstract & keywords**. Save it as `data/raw/scopus_q1.csv`.
+2. **IEEE Xplore:** **Export > Search Results** as CSV, all results. Save it as `data/raw/ieee_q1.csv`.
 
 - **Expected:** the original count, or a difference of a few records. Scopus sometimes corrects, merges or
   removes records, so a small difference is not an error.
 - **If the difference is larger** (more than about 2% for Q1, or more than two or three records for the small
-  searches), check that the string was pasted whole. If it was, report it and export the Q1 results as
-  `check_q1_scopus.csv`, so that the two lists can be compared.
+  searches), check that the string was pasted whole. If it was, report it.
 - **IEEE Xplore** has no such limit in the string, so its count can only be equal or somewhat higher.
 
-**Do not put new exports of Q1 in `data/raw/`.** The scripts read every `scopus_*.csv` there, so a new export
-would change the sample of the paper.
+Work in your own copy of the repository. With these two files in `data/raw/`, the pipeline of the main README can be
+run from step 1.
 
 | Search | Original count | Original date | Your count | Your date |
 |---|---|---|---|---|
@@ -85,8 +47,6 @@ would change the sample of the paper.
 | Q4 | 43 | 30 Oct 2026 | | |
 | Q5 | 152 (154 on 10 Nov 2026) | 30 Oct 2026 | | |
 | Q1 IEEE Xplore | 1,048 | 5 Nov 2026 | | |
-| **Q6** | new | - | | |
-| **Q7** | new | - | | |
 
 ### Q0 - existing reviews
 
@@ -188,6 +148,46 @@ Use **Advanced Search > Command Search**.
     OR "All Metadata":"distribution network*" OR "All Metadata":"distribution system*"
     OR "All Metadata":"power system*" OR "All Metadata":"electric utilit*" OR "All Metadata":"power utilit*")))
 ```
+
+## Part B - the new searches
+
+For each of Q6 and Q7:
+
+1. Paste the string and run it.
+2. Write down the number of **documents** and the date. If the results page also shows a separate count for
+   preprints, write it down too, but do not export the preprints.
+3. Look at the first 20 results sorted by relevance. If more than half have nothing to do with electricity
+   grids, still export, and say so when you send the files. **Do not edit the string**: any change has to be
+   recorded in `queries.md` with both versions.
+4. Select **all** results (not only the first page) and choose **Export > CSV**.
+5. In the export window tick all fields of **Citation information**, **Bibliographical information** and
+   **Abstract & keywords**. The abstract, the DOI, the document type and "Cited by" are needed.
+6. Name the files exactly `q6_scopus.csv` and `q7_scopus.csv`.
+7. Open each file and check that the number of rows equals the number of documents you wrote down.
+
+### Q6 - language models and agents in distribution operation
+
+```
+TITLE-ABS-KEY ( "large language model*" OR {LLM} OR {LLMs} OR "language model*" OR "agentic" OR "AI agent*"
+    OR "generative AI" OR "generative artificial intelligence" )
+  AND TITLE-ABS-KEY ( "distribution network*" OR "distribution grid*" OR "power distribution"
+    OR "distribution system operator*" OR "distribution management system*" OR {ADMS} OR {DERMS}
+    OR ( "distribution system*" AND ( power OR electric* OR grid* ) ) )
+  AND TITLE-ABS-KEY ( operator* OR operation* OR "control room*" OR "control cent*" OR dispatch* OR control )
+```
+
+### Q7 - foundation and transferable models for state estimation
+
+```
+TITLE-ABS-KEY ( "state estimation" OR "state estimator*" )
+  AND TITLE-ABS-KEY ( "foundation model*" OR "pre-trained" OR "pretrained" OR "pre-training" OR "pretraining"
+    OR "transfer learning" OR "zero-shot" OR "few-shot" OR "self-supervised" )
+  AND TITLE-ABS-KEY ( "distribution network*" OR "distribution grid*" OR "distribution system*"
+    OR "power system*" OR "power grid*" OR "smart grid*" )
+```
+
+Send all CSV files privately. **Do not commit them to the repository**: they contain abstracts, and the
+Scopus terms do not allow redistribution. (`data/raw/` is in `.gitignore` for this reason.)
 
 ## After the exports arrive (for the maintainer of the review)
 
