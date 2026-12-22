@@ -4,8 +4,6 @@ Scopus (TITLE-ABS-KEY): searched on 30 October 2026; Q5 re-run on 10 November 20
 IEEE Xplore (All Metadata): searched on 5 November 2026.
 Q6 and Q7 (supplementary searches, Scopus): **not run yet**; fill in the date and the records below.
 
-Step-by-step instructions, with every string written out in full: [`RUN_GUIDE.md`](RUN_GUIDE.md).
-
 To reproduce a Scopus count, add `AND ORIG-LOAD-DATE BEF 20261031` to the string: it keeps the records that were
 in Scopus on the day of the original search. The original searches were run without it.
 

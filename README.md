@@ -9,7 +9,6 @@ The database exports and the record-level screening and extraction files are not
 
 ```
 search/queries.md               search strings (Scopus, IEEE Xplore) and search dates
-search/RUN_GUIDE.md             how to run the searches, step by step
 screening/criteria.md           eligibility criteria and capability-family codebook
 extraction/extraction_form.md   full-text extraction form and maturity decision rules
 src/                            pipeline, one script per step (below)

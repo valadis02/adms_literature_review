@@ -98,7 +98,7 @@ def cmd_supplementary(q):
     from s01_merge_dedup import COLS, SYSTEM_NAMES, add_keys, pick
     files = sorted(RAW.glob(f"{q}_*.csv"))
     if not files:
-        raise SystemExit(f"No {q.upper()} export in {RAW} (expected {q}_scopus.csv; see search/RUN_GUIDE.md)")
+        raise SystemExit(f"No {q.upper()} export in {RAW} (expected {q}_scopus.csv; see search/queries.md)")
     df = pd.concat([pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig") for p in files])
     retrieved = len(df)
     df = add_keys(pd.DataFrame({k: pick(df, k) for k in COLS})).drop_duplicates("key").drop_duplicates("title_n")
