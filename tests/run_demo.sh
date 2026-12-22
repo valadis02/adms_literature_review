@@ -16,8 +16,14 @@ python src/s03_abstract_mapping.py > /dev/null
 python src/s04_select_fulltext.py cited --k 3 --db Scopus
 python src/s04_select_fulltext.py cited --k 3 --keep data/interim/fulltext_cited.csv
 python src/s04_select_fulltext.py q5 > /dev/null
+python src/s04_select_fulltext.py q6 > /dev/null
+python src/s04_select_fulltext.py q7 > /dev/null
+python make_synthetic_data.py data after_supplementary
+python src/s04_select_fulltext.py q6 > /dev/null
+python src/s04_select_fulltext.py q7 > /dev/null
 python make_synthetic_data.py data after_s04
 python src/s05_fulltext_analysis.py > /dev/null
 python src/s06_latex_tables.py
+cat outputs/numbers_q6.json
 echo "Demo OK: outputs in $TMP/outputs"
 ls "$TMP/outputs" "$TMP/outputs/figures" "$TMP/outputs/tables"

@@ -2,6 +2,9 @@
 
 Scopus (TITLE-ABS-KEY): searched on 30 October 2026; Q5 re-run on 10 November 2026.
 IEEE Xplore (All Metadata): searched on 5 November 2026.
+Q6 and Q7 (supplementary searches, Scopus): **not run yet**; fill in the date and the records below.
+
+Step-by-step instructions, with every string written out in full: [`RUN_GUIDE.md`](RUN_GUIDE.md).
 
 ## Results (Table 3 of the paper)
 
@@ -15,6 +18,8 @@ IEEE Xplore (All Metadata): searched on 5 November 2026.
 | Q3 Q1f AND group C | 126 | 24% of Q1f |
 | Q4 Q1f AND groups B and C | 43 | 8% of Q1f |
 | Q5 DSO flexibility estimation, system names not required | 152 (154 on 10 Nov 2026) | no record in common with Q1 |
+| Q6 Language models and agents in distribution operation | TODO | supplementary; not in the PRISMA counts |
+| Q7 Foundation and transferable models for state estimation | TODO | supplementary; not in the PRISMA counts |
 
 ## Group A - system names (Q1, main sample, all years)
 
@@ -47,7 +52,7 @@ IEEE Xplore: the same string in All Metadata, with the wildcards removed from th
 ```
 
 Run on 5 November 2026 in the IEEE Xplore advanced search (command search); 1,048 results. Only Q1 was run
-in IEEE Xplore; Q0 and Q2-Q5 were run in Scopus only.
+in IEEE Xplore; Q0 and Q2-Q5 were run in Scopus only (as will be Q6 and Q7).
 
 ## Q0 - existing reviews
 
@@ -87,11 +92,50 @@ in IEEE Xplore; Q0 and Q2-Q5 were run in Scopus only.
 
 Q5 does not exclude the system names (no AND NOT). A record on flexibility estimation inside an ADMS or
 DERMS would match both Q5 and Q1, since the last group includes `system`; the overlap is measured, not
-imposed. Export it as `data/raw/q5_scopus.csv` and run `python src/s06_select_fulltext.py q5`.
+imposed. Export it as `data/raw/q5_scopus.csv` and run `python src/s04_select_fulltext.py q5`.
 
 ```
 TITLE-ABS-KEY ( "distribution system operator*" OR DSO )
   AND TITLE-ABS-KEY ( "flexibility estimation" OR "flexibility assessment" OR "flexibility potential"
     OR "aggregated flexibility" OR "flexibility envelope*" OR "operating envelope*" )
   AND TITLE-ABS-KEY ( platform OR system OR tool OR architecture )
+```
+
+## Q6 and Q7 - supplementary searches
+
+The main sample (Q1) keeps only records that name a DMS, ADMS or DERMS, so recent work on language-model
+agents and on foundation models that does not name the system falls outside it. Q6 and Q7 search for that
+work directly. Like Q5, they stay out of the main sample and of the PRISMA counts, and they do not exclude
+the system names, so that the overlap with Q1 is measured.
+
+The strings were fixed before the searches were run. If a string has to be changed, keep both versions
+here, with the number of records and the reason, as for group A.
+
+The records are screened on title and abstract with the criteria in `screening/criteria.md` (Supplementary
+searches). Of the relevant records of each search, the four most cited and the two most recent are read in
+full, which is the rule used for Q5.
+
+### Q6 - language models and agents in distribution operation
+
+```
+TITLE-ABS-KEY ( "large language model*" OR {LLM} OR {LLMs} OR "language model*" OR "agentic" OR "AI agent*"
+    OR "generative AI" OR "generative artificial intelligence" )
+  AND TITLE-ABS-KEY ( "distribution network*" OR "distribution grid*" OR "power distribution"
+    OR "distribution system operator*" OR "distribution management system*" OR {ADMS} OR {DERMS}
+    OR ( "distribution system*" AND ( power OR electric* OR grid* ) ) )
+  AND TITLE-ABS-KEY ( operator* OR operation* OR "control room*" OR "control cent*" OR dispatch* OR control )
+```
+
+### Q7 - foundation and transferable models for state estimation
+
+"Foundation model" is a recent term, so the string also covers the techniques behind it (pre-training,
+transfer, zero-shot and few-shot adaptation). `numbers_q7.json` reports separately how many records use the
+term itself.
+
+```
+TITLE-ABS-KEY ( "state estimation" OR "state estimator*" )
+  AND TITLE-ABS-KEY ( "foundation model*" OR "pre-trained" OR "pretrained" OR "pre-training" OR "pretraining"
+    OR "transfer learning" OR "zero-shot" OR "few-shot" OR "self-supervised" )
+  AND TITLE-ABS-KEY ( "distribution network*" OR "distribution grid*" OR "distribution system*"
+    OR "power system*" OR "power grid*" OR "smart grid*" )
 ```

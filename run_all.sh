@@ -11,6 +11,11 @@ python src/s03_abstract_mapping.py
 if ls data/raw/q5_*.csv >/dev/null 2>&1; then
   python src/s04_select_fulltext.py q5
 fi
+for q in q6 q7; do
+  if ls data/raw/${q}_*.csv >/dev/null 2>&1; then
+    python src/s04_select_fulltext.py "$q"
+  fi
+done
 python src/s05_fulltext_analysis.py
 python src/s06_latex_tables.py
 echo "Done. See outputs/."

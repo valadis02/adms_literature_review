@@ -61,7 +61,19 @@ def after_s02_make():
     sheet.to_excel(D / "interim" / "screening.xlsx", index=False)
     pd.DataFrame([rec(i, "s") for i in range(900, 930)]).assign(
         Title=lambda d: "DSO flexibility estimation " + d.Title).to_csv(D / "raw" / "q5_scopus.csv", index=False)
-    print("screening sheet completed and Q5 export written")
+    for q, start in (("q6", 380), ("q7", 960)):  # q6 overlaps with the main sample, q7 does not
+        pd.DataFrame([rec(i, "s") for i in range(start, start + 40)]).to_csv(D / "raw" / f"{q}_scopus.csv", index=False)
+    print("screening sheet completed and Q5-Q7 exports written")
+
+
+def after_supplementary():
+    """Completes the Q6 and Q7 screening sheets with synthetic decisions."""
+    for q in ("q6", "q7"):
+        s = pd.read_csv(D / "interim" / f"{q}_screening.csv", dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        s["decision"] = ["include" if i % 3 else "exclude" for i in range(len(s))]
+        s["code"] = ["" if i % 3 else "S2" for i in range(len(s))]
+        s.to_csv(D / "interim" / f"{q}_screening_done.csv", index=False)
+    print("Q6 and Q7 screening completed")
 
 
 def after_s04():
@@ -84,4 +96,5 @@ def after_s04():
 
 
 if __name__ == "__main__" and len(sys.argv) > 2:
-    {"after_s02_make": after_s02_make, "after_s04": after_s04}[sys.argv[2]]()
+    {"after_s02_make": after_s02_make, "after_s04": after_s04,
+     "after_supplementary": after_supplementary}[sys.argv[2]]()

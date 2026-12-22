@@ -8,6 +8,7 @@ Everything needed to repeat or audit the PRISMA 2020 flow and to regenerate the 
 
 ```
 search/queries.md               search strings (Scopus, IEEE Xplore) and search dates
+search/RUN_GUIDE.md             how to run the searches, step by step
 screening/criteria.md           eligibility criteria and capability-family codebook
 extraction/extraction_form.md   full-text extraction form and maturity decision rules
 src/                            pipeline, one script per step (below)
@@ -24,13 +25,16 @@ tests/run_demo.sh               runs the whole pipeline on synthetic data
 |---|---|---|
 | 1 | `s01_merge_dedup.py` | unique records with ids, duplicates within and across databases, metadata criteria, PRISMA identification numbers, public record list |
 | 2 | `s02_screening.py make\|finalize` | screening sheet (title, abstract, keywords); checks the completed sheet and writes the final decisions |
-| 3 | `s03_abstract_mapping.py` | Figs. 4-6, family shares per period, next-generation share per period under the main and the three alternative definitions (Table 5) |
-| 4 | `s04_select_fulltext.py cited\|q5` | full-text subset (all reviews + top-3 cited per family x period, Scopus first, then records added from IEEE Xplore); Q5 coverage check and the six Q5 records read in full |
-| 5 | `s05_fulltext_analysis.py` | Fig. 7, maturity per family with counts and exact 95% confidence intervals of the field shares, data inputs, standards, stated gaps, triangulation table (Table 10) |
+| 3 | `s03_abstract_mapping.py` | Figs. 5-7, family shares per period, next-generation share per period under the main and the three alternative definitions (Table 5) |
+| 4 | `s04_select_fulltext.py cited\|q5\|q6\|q7` | full-text subset (all reviews + top-3 cited per family x period, Scopus first, then records added from IEEE Xplore); Q5 coverage check and the six Q5 records read in full; supplementary searches Q6 and Q7 (screening sheet, then the records to read in full) |
+| 5 | `s05_fulltext_analysis.py` | Fig. 8, maturity per family with counts and exact 95% confidence intervals of the field shares, data inputs, standards, stated gaps, triangulation table (Table 10) |
 | 6 | `s06_latex_tables.py` | LaTeX tables of the full-text studies (Tables 4, 6 and 7) |
 
 Run order with the real data: `bash run_all.sh` (steps 1, 2 finalize, 3, 4 q5, 5, 6 - the steps that need no
 intermediate input). Steps 2 make and 4 cited produce files that are completed between runs.
+
+Q6 (language-model agents) and Q7 (foundation models for state estimation) are supplementary searches. They are
+kept out of the main sample and of the PRISMA counts.
 
 ## Reproduce the figures and numbers
 
@@ -39,6 +43,8 @@ pip install -r requirements.txt
 # put the exports in data/raw/ and the decision files in data/decisions/ (see data/README.md)
 bash run_all.sh
 ```
+
+The database exports are not redistributed, so the sample can be rebuilt only with access to Scopus and IEEE Xplore.
 
 Test without data: `bash tests/run_demo.sh`.
 

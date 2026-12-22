@@ -49,3 +49,23 @@ Decide `include` or `exclude`; there is no "maybe".
 
 `decision` = include | exclude; `code` = E1-E5 for exclusions (empty for inclusions);
 `families` = numbers separated by `;` for inclusions (e.g. `1;5;6`).
+
+## Supplementary searches (Q6, Q7)
+
+These records are not part of the main sample. They are screened on title and abstract, separately from the
+1,048 included records, and a DMS, ADMS or DERMS does not have to be named.
+
+- **Q6, include** when a language model, or an agent built on one, performs or supports a task in the operation
+  of an electricity distribution network (analysis, control, restoration, operator assistance).
+- **Q7, include** when a model that is pre-trained, or transferred between networks or network states, is used for
+  state estimation in an electricity distribution network.
+
+**Exclude** with one code:
+
+| Code | Reason |
+|---|---|
+| S1 | Not about electricity networks. |
+| S2 | Transmission-only or generation-only, with no distribution network. |
+| S3 | The technique is missing: no language model (Q6; classical multi-agent control is excluded), or no pre-trained or transferred model (Q7). |
+| S4 | The task is missing: not network operation (Q6; e.g. market analysis, building control, education), or not state estimation (Q7). |
+| S5 | Fails the metadata criteria of stage 1, or is not a research contribution. |
